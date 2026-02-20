@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: km-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: kubemanager
+      POSTGRES_USER: kubemanager
+      POSTGRES_PASSWORD: kubemanager
+    volumes:
+      - km-postgres-data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kubemanager"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: km-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - km-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  km-postgres-data:
+  km-redis-data:

@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: km-cluster
+  datasource:
+    url: ${KM_DB_URL:jdbc:postgresql://localhost:5432/kubemanager}
+    username: ${KM_DB_USERNAME:kubemanager}
+    password: ${KM_DB_PASSWORD:kubemanager}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: km_cluster
+  flyway:
+    enabled: true
+    schemas: km_cluster
+    locations: classpath:db/migration
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: 8082
+
+km:
+  cluster:
+    health-check:
+      interval: 30s
+      timeout: 10s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.kubemanager: DEBUG
+    io.fabric8.kubernetes: WARN
