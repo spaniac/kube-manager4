@@ -11,6 +11,7 @@ dependencies {
     implementation(rootProject.libs.fabric8.kubernetes.client)
     implementation(rootProject.libs.fabric8.kubernetes.httpclient.jdk)
     implementation(rootProject.libs.mapstruct)
+    implementation(rootProject.libs.springdoc.openapi.starter.webmvc)
 
     testImplementation(rootProject.libs.fabric8.kubernetes.server.mock)
     testImplementation(rootProject.libs.archunit.junit5)
