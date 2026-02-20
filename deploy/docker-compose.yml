@@ -1,4 +1,5 @@
 services:
+  # --- Infrastructure ---
   postgres:
     image: postgres:16-alpine
     container_name: km-postgres
@@ -29,6 +30,125 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+
+  # --- Backend Services ---
+  km-auth:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.service
+      args:
+        SERVICE: km-auth
+    container_name: km-auth
+    ports:
+      - "8081:8081"
+    environment:
+      KM_DB_URL: jdbc:postgresql://postgres:5432/kubemanager
+      KM_DB_USERNAME: kubemanager
+      KM_DB_PASSWORD: kubemanager
+      KM_REDIS_HOST: redis
+      KM_REDIS_PORT: 6379
+      KM_AUTH_JWT_SECRET: dGhpcy1pcy1hLXNhbXBsZS1zZWNyZXQta2V5LWZvci1kZXZlbG9wbWVudC1vbmx5LWRvLW5vdC11c2UtaW4tcHJvZHVjdGlvbg==
+      SERVER_PORT: 8081
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8081/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  km-gateway:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.service
+      args:
+        SERVICE: km-gateway
+    container_name: km-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      KM_REDIS_HOST: redis
+      KM_REDIS_PORT: 6379
+      KM_AUTH_JWT_SECRET: dGhpcy1pcy1hLXNhbXBsZS1zZWNyZXQta2V5LWZvci1kZXZlbG9wbWVudC1vbmx5LWRvLW5vdC11c2UtaW4tcHJvZHVjdGlvbg==
+      KM_AUTH_URL: http://km-auth:8081
+      KM_CLUSTER_URL: http://km-cluster:8082
+      KM_RESOURCE_URL: http://km-resource:8083
+      SERVER_PORT: 8080
+    depends_on:
+      km-auth:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  km-cluster:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.service
+      args:
+        SERVICE: km-cluster
+    container_name: km-cluster
+    ports:
+      - "8082:8082"
+    environment:
+      KM_DB_URL: jdbc:postgresql://postgres:5432/kubemanager
+      KM_DB_USERNAME: kubemanager
+      KM_DB_PASSWORD: kubemanager
+      KM_AUTH_JWT_SECRET: dGhpcy1pcy1hLXNhbXBsZS1zZWNyZXQta2V5LWZvci1kZXZlbG9wbWVudC1vbmx5LWRvLW5vdC11c2UtaW4tcHJvZHVjdGlvbg==
+      SERVER_PORT: 8082
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8082/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  km-resource:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.service
+      args:
+        SERVICE: km-resource
+    container_name: km-resource
+    ports:
+      - "8083:8083"
+    environment:
+      KM_SERVICES_CLUSTER_URL: http://km-cluster:8082
+      KM_JWT_SECRET: dGhpcy1pcy1hLXNhbXBsZS1zZWNyZXQta2V5LWZvci1kZXZlbG9wbWVudC1vbmx5LWRvLW5vdC11c2UtaW4tcHJvZHVjdGlvbg==
+      SERVER_PORT: 8083
+    depends_on:
+      km-cluster:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8083/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # --- Frontend ---
+  km-console:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.console
+    container_name: km-console
+    ports:
+      - "3000:80"
+    depends_on:
+      km-gateway:
+        condition: service_healthy
 
 volumes:
   km-postgres-data:

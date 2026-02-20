@@ -74,5 +74,10 @@ Thumbs.db
 km-console/dist/
 node_modules/
 
+### Playwright ###
+test-results/
+playwright-report/
+blob-report/
+
 ### OMC ###
 .omc/
