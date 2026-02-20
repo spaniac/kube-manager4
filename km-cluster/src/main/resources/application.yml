@@ -27,6 +27,11 @@ server:
   port: 8082
 
 km:
+  auth:
+    jwt:
+      secret: ${KM_AUTH_JWT_SECRET:dGhpcy1pcy1hLXNhbXBsZS1zZWNyZXQta2V5LWZvci1kZXZlbG9wbWVudC1vbmx5LWRvLW5vdC11c2UtaW4tcHJvZHVjdGlvbg==}
+      access-expiration: ${KM_AUTH_JWT_ACCESS_EXPIRATION:3600}
+      refresh-expiration: ${KM_AUTH_JWT_REFRESH_EXPIRATION:604800}
   cluster:
     health-check:
       interval: 30s

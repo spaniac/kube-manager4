@@ -13,6 +13,7 @@ dependencies {
     implementation(rootProject.libs.mapstruct)
     implementation(rootProject.libs.flyway.core)
     implementation(rootProject.libs.flyway.database.postgresql)
+    implementation(rootProject.libs.springdoc.openapi.starter.webmvc)
 
     runtimeOnly(rootProject.libs.postgresql)
 
