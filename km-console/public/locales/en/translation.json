@@ -1,0 +1,109 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "search": "Search",
+    "loading": "Loading...",
+    "noData": "No data.",
+    "confirm": "Confirm",
+    "register": "Register",
+    "refresh": "Refresh",
+    "actions": "Actions",
+    "name": "Name",
+    "status": "Status",
+    "age": "Age",
+    "namespace": "Namespace",
+    "labels": "Labels",
+    "back": "Back"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "clusters": "Clusters",
+    "workloads": "Workloads",
+    "deployments": "Deployments",
+    "pods": "Pods",
+    "statefulsets": "StatefulSets",
+    "daemonsets": "DaemonSets",
+    "jobs": "Jobs",
+    "cronjobs": "CronJobs",
+    "network": "Network",
+    "services": "Services",
+    "ingresses": "Ingresses",
+    "networkPolicies": "Network Policies",
+    "storage": "Storage",
+    "persistentVolumes": "Persistent Volumes",
+    "persistentVolumeClaims": "Persistent Volume Claims",
+    "storageClasses": "Storage Classes",
+    "configuration": "Configuration",
+    "configmaps": "ConfigMaps",
+    "secrets": "Secrets",
+    "accessControl": "Access Control",
+    "users": "Users",
+    "roles": "Roles"
+  },
+  "auth": {
+    "login": "Login",
+    "logout": "Logout",
+    "username": "Username",
+    "password": "Password",
+    "loginTitle": "KubeManager Login",
+    "loginDescription": "Sign in to your account",
+    "loginButton": "Sign In",
+    "loginFailed": "Login failed."
+  },
+  "cluster": {
+    "title": "Cluster Management",
+    "register": "Register Cluster",
+    "name": "Cluster Name",
+    "displayName": "Display Name",
+    "status": "Status",
+    "nodeCount": "Node Count",
+    "version": "Version",
+    "connectionType": "Connection Type",
+    "kubeconfig": "Kubeconfig",
+    "detail": "Cluster Detail",
+    "nodes": "Nodes",
+    "health": "Health",
+    "registerSuccess": "Cluster registered successfully.",
+    "deleteConfirm": "Are you sure you want to delete this cluster?",
+    "noCluster": "No clusters registered."
+  },
+  "workload": {
+    "deployment": {
+      "title": "Deployments",
+      "replicas": "Replicas",
+      "ready": "Ready"
+    },
+    "pod": {
+      "title": "Pods",
+      "node": "Node",
+      "restarts": "Restarts",
+      "logs": "Logs",
+      "exec": "Terminal"
+    },
+    "statefulset": { "title": "StatefulSets" },
+    "daemonset": { "title": "DaemonSets" },
+    "job": { "title": "Jobs" },
+    "cronjob": { "title": "CronJobs" }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "clusterOverview": "Cluster Overview",
+    "totalClusters": "Total Clusters",
+    "totalNodes": "Total Nodes",
+    "totalPods": "Total Pods",
+    "cpuUsage": "CPU Usage",
+    "memoryUsage": "Memory Usage"
+  },
+  "error": {
+    "generic": "Something went wrong.",
+    "notFound": "The requested resource was not found.",
+    "unauthorized": "Authentication required.",
+    "forbidden": "Insufficient permissions.",
+    "pageNotFound": "Page not found.",
+    "goHome": "Go Home"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "common": {
+    "save": "저장",
+    "cancel": "취소",
+    "delete": "삭제",
+    "edit": "편집",
+    "create": "생성",
+    "search": "검색",
+    "loading": "로딩 중...",
+    "noData": "데이터가 없습니다.",
+    "confirm": "확인",
+    "register": "등록",
+    "refresh": "새로고침",
+    "actions": "작업",
+    "name": "이름",
+    "status": "상태",
+    "age": "Age",
+    "namespace": "네임스페이스",
+    "labels": "라벨",
+    "back": "뒤로"
+  },
+  "nav": {
+    "dashboard": "대시보드",
+    "clusters": "클러스터",
+    "workloads": "워크로드",
+    "deployments": "디플로이먼트",
+    "pods": "파드",
+    "statefulsets": "스테이트풀셋",
+    "daemonsets": "데몬셋",
+    "jobs": "잡",
+    "cronjobs": "크론잡",
+    "network": "네트워크",
+    "services": "서비스",
+    "ingresses": "인그레스",
+    "networkPolicies": "네트워크 정책",
+    "storage": "스토리지",
+    "persistentVolumes": "영구 볼륨",
+    "persistentVolumeClaims": "영구 볼륨 클레임",
+    "storageClasses": "스토리지 클래스",
+    "configuration": "설정",
+    "configmaps": "컨피그맵",
+    "secrets": "시크릿",
+    "accessControl": "접근 제어",
+    "users": "사용자",
+    "roles": "역할"
+  },
+  "auth": {
+    "login": "로그인",
+    "logout": "로그아웃",
+    "username": "사용자명",
+    "password": "비밀번호",
+    "loginTitle": "KubeManager 로그인",
+    "loginDescription": "계정에 로그인하세요",
+    "loginButton": "로그인",
+    "loginFailed": "로그인에 실패했습니다."
+  },
+  "cluster": {
+    "title": "클러스터 관리",
+    "register": "클러스터 등록",
+    "name": "클러스터 이름",
+    "displayName": "표시 이름",
+    "status": "상태",
+    "nodeCount": "노드 수",
+    "version": "버전",
+    "connectionType": "연결 유형",
+    "kubeconfig": "Kubeconfig",
+    "detail": "클러스터 상세",
+    "nodes": "노드",
+    "health": "헬스",
+    "registerSuccess": "클러스터가 등록되었습니다.",
+    "deleteConfirm": "이 클러스터를 삭제하시겠습니까?",
+    "noCluster": "등록된 클러스터가 없습니다."
+  },
+  "workload": {
+    "deployment": {
+      "title": "디플로이먼트",
+      "replicas": "레플리카",
+      "ready": "Ready"
+    },
+    "pod": {
+      "title": "파드",
+      "node": "노드",
+      "restarts": "재시작",
+      "logs": "로그",
+      "exec": "터미널"
+    },
+    "statefulset": { "title": "스테이트풀셋" },
+    "daemonset": { "title": "데몬셋" },
+    "job": { "title": "잡" },
+    "cronjob": { "title": "크론잡" }
+  },
+  "dashboard": {
+    "title": "대시보드",
+    "clusterOverview": "클러스터 개요",
+    "totalClusters": "전체 클러스터",
+    "totalNodes": "전체 노드",
+    "totalPods": "전체 파드",
+    "cpuUsage": "CPU 사용률",
+    "memoryUsage": "메모리 사용률"
+  },
+  "error": {
+    "generic": "문제가 발생했습니다.",
+    "notFound": "요청한 리소스를 찾을 수 없습니다.",
+    "unauthorized": "인증이 필요합니다.",
+    "forbidden": "권한이 부족합니다.",
+    "pageNotFound": "페이지를 찾을 수 없습니다.",
+    "goHome": "홈으로 이동"
+  }
+}
