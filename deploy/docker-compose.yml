@@ -4,7 +4,7 @@ services:
     image: postgres:16-alpine
     container_name: km-postgres
     ports:
-      - "5432:5432"
+      - "${KM_POSTGRES_PORT:-15432}:5432"
     environment:
       POSTGRES_DB: kubemanager
       POSTGRES_USER: kubemanager
@@ -22,7 +22,7 @@ services:
     image: redis:7-alpine
     container_name: km-redis
     ports:
-      - "6379:6379"
+      - "${KM_REDIS_PORT:-16379}:6379"
     volumes:
       - km-redis-data:/data
     healthcheck:
@@ -40,7 +40,7 @@ services:
         SERVICE: km-auth
     container_name: km-auth
     ports:
-      - "8081:8081"
+      - "${KM_AUTH_PORT:-18081}:8081"
     environment:
       KM_DB_URL: jdbc:postgresql://postgres:5432/kubemanager
       KM_DB_USERNAME: kubemanager
@@ -69,7 +69,7 @@ services:
         SERVICE: km-gateway
     container_name: km-gateway
     ports:
-      - "8080:8080"
+      - "${KM_GATEWAY_PORT:-18080}:8080"
     environment:
       KM_REDIS_HOST: redis
       KM_REDIS_PORT: 6379
@@ -98,7 +98,7 @@ services:
         SERVICE: km-cluster
     container_name: km-cluster
     ports:
-      - "8082:8082"
+      - "${KM_CLUSTER_PORT:-18082}:8082"
     environment:
       KM_DB_URL: jdbc:postgresql://postgres:5432/kubemanager
       KM_DB_USERNAME: kubemanager
@@ -123,10 +123,10 @@ services:
         SERVICE: km-resource
     container_name: km-resource
     ports:
-      - "8083:8083"
+      - "${KM_RESOURCE_PORT:-18083}:8083"
     environment:
       KM_SERVICES_CLUSTER_URL: http://km-cluster:8082
-      KM_JWT_SECRET: dGhpcy1pcy1hLXNhbXBsZS1zZWNyZXQta2V5LWZvci1kZXZlbG9wbWVudC1vbmx5LWRvLW5vdC11c2UtaW4tcHJvZHVjdGlvbg==
+      KM_AUTH_JWT_SECRET: dGhpcy1pcy1hLXNhbXBsZS1zZWNyZXQta2V5LWZvci1kZXZlbG9wbWVudC1vbmx5LWRvLW5vdC11c2UtaW4tcHJvZHVjdGlvbg==
       SERVER_PORT: 8083
     depends_on:
       km-cluster:
@@ -145,7 +145,7 @@ services:
       dockerfile: deploy/Dockerfile.console
     container_name: km-console
     ports:
-      - "3000:80"
+      - "${KM_CONSOLE_PORT:-13000}:80"
     depends_on:
       km-gateway:
         condition: service_healthy

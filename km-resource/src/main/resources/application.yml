@@ -12,10 +12,11 @@ km:
   services:
     cluster:
       url: ${KM_SERVICES_CLUSTER_URL:http://localhost:8082}
-  jwt:
-    secret: ${KM_JWT_SECRET:default-secret-key-for-development-only-change-in-production-env}
-    access-token-expiry: 3600
-    refresh-token-expiry: 604800
+  auth:
+    jwt:
+      secret: ${KM_AUTH_JWT_SECRET:dGhpcy1pcy1hLXNhbXBsZS1zZWNyZXQta2V5LWZvci1kZXZlbG9wbWVudC1vbmx5LWRvLW5vdC11c2UtaW4tcHJvZHVjdGlvbg==}
+      access-expiration: 3600
+      refresh-expiration: 604800
   resource:
     watch-timeout-seconds: 3600
     log-stream-timeout-seconds: 3600

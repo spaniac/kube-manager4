@@ -79,7 +79,7 @@ CREATE TABLE user_sessions (
     id                  BIGSERIAL       PRIMARY KEY,
     user_id             BIGINT          NOT NULL,
     refresh_token_hash  VARCHAR(255)    NOT NULL,
-    ip_address          INET,
+    ip_address          VARCHAR(45),
     user_agent          VARCHAR(500),
     created_at          TIMESTAMPTZ     NOT NULL DEFAULT NOW(),
     expires_at          TIMESTAMPTZ     NOT NULL,

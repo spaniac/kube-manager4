@@ -9,6 +9,7 @@ import javax.crypto.SecretKey;
 import java.time.Instant;
 import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 
 @Component
 public class JwtTokenProvider {
@@ -36,6 +37,7 @@ public class JwtTokenProvider {
     public String generateRefreshToken(String userId) {
         Instant now = Instant.now();
         return Jwts.builder()
+                .id(UUID.randomUUID().toString())
                 .subject(userId)
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(now.plusSeconds(props.refreshExpiration())))

@@ -34,7 +34,7 @@ public class UserSessionEntity {
     @Column(name = "refresh_token_hash", nullable = false, length = 255)
     private String refreshTokenHash;
 
-    @Column(name = "ip_address", columnDefinition = "inet")
+    @Column(name = "ip_address")
     private String ipAddress;
 
     @Column(name = "user_agent", length = 500)

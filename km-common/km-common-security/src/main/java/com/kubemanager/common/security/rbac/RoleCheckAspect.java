@@ -22,6 +22,7 @@ public class RoleCheckAspect {
 
         Set<PlatformRole> required = Set.of(requireRole.value());
         boolean hasRole = principal.roles().stream()
+                .map(role -> role.toUpperCase().replace("-", "_"))
                 .map(PlatformRole::valueOf)
                 .anyMatch(required::contains);
 
