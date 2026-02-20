@@ -5,28 +5,18 @@ spring:
     web-application-type: reactive
   cloud:
     gateway:
-      routes:
-        - id: auth-service
-          uri: http://localhost:8081
-          predicates:
-            - Path=/api/v1/auth/**, /api/v1/users/**, /api/v1/roles/**, /api/v1/role-bindings/**
-        - id: cluster-service
-          uri: http://localhost:8082
-          predicates:
-            - Path=/api/v1/clusters/**
-          filters:
-            - RewritePath=/api/v1/clusters/(?<clusterId>[^/]+)/k8s/(?<remaining>.*), /api/v1/clusters/${clusterId}/k8s/${remaining}
-        - id: resource-service
-          uri: http://localhost:8083
-          predicates:
-            - Path=/api/v1/clusters/**/k8s/**
+      default-filters:
+        - name: RequestRateLimiter
+          args:
+            redis-rate-limiter.replenishRate: 100
+            redis-rate-limiter.burstCapacity: 100
+            redis-rate-limiter.requestedTokens: 1
+            key-resolver: "#{@userKeyResolver}"
+            deny-empty-key: false
   data:
     redis:
       host: ${KM_REDIS_HOST:localhost}
       port: ${KM_REDIS_PORT:6379}
-  threads:
-    virtual:
-      enabled: true
 
 server:
   port: 8080
@@ -36,10 +26,12 @@ km:
     jwt:
       secret: ${KM_AUTH_JWT_SECRET:dGhpcy1pcy1hLXNhbXBsZS1zZWNyZXQta2V5LWZvci1kZXZlbG9wbWVudC1vbmx5LWRvLW5vdC11c2UtaW4tcHJvZHVjdGlvbg==}
   gateway:
-    whitelist-paths:
-      - /api/v1/auth/login
-      - /api/v1/auth/token/refresh
-      - /actuator/health
+    cors-allowed-origins:
+      - http://localhost:3000
+    services:
+      auth: ${KM_AUTH_URL:http://localhost:8081}
+      cluster: ${KM_CLUSTER_URL:http://localhost:8082}
+      resource: ${KM_RESOURCE_URL:http://localhost:8083}
 
 management:
   endpoints:
