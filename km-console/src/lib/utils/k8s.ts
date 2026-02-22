@@ -18,10 +18,7 @@ export function getPodReadyCount(pod: K8sPod): string {
 }
 
 export function getPodRestartCount(pod: K8sPod): number {
-  return (pod.status?.containerStatuses ?? []).reduce(
-    (sum, cs) => sum + cs.restartCount,
-    0,
-  );
+  return (pod.status?.containerStatuses ?? []).reduce((sum, cs) => sum + cs.restartCount, 0);
 }
 
 export function getDeploymentReadyCount(deployment: K8sDeployment): string {

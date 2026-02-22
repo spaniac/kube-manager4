@@ -11,6 +11,13 @@ import {
   ChevronRight,
   PanelLeftClose,
   PanelLeft,
+  Layers,
+  Activity,
+  FileText,
+  Bell,
+  GitBranch,
+  Package,
+  Radio,
 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -86,6 +93,51 @@ export function Sidebar() {
         { label: t('nav.roles'), href: '/access/roles' },
       ],
     },
+    {
+      label: t('nav.monitoring'),
+      icon: <Activity className="h-4 w-4" />,
+      items: [
+        { label: t('nav.monitoringOverview'), href: '/monitoring' },
+        { label: t('nav.dashboards'), href: '/monitoring/dashboards' },
+        { label: t('nav.alertRules'), href: '/monitoring/alert-rules' },
+        { label: t('nav.activeAlerts'), href: '/monitoring/alerts' },
+      ],
+    },
+    {
+      label: t('nav.notifications'),
+      icon: <Bell className="h-4 w-4" />,
+      items: [
+        { label: t('nav.notificationChannels'), href: '/notifications/channels' },
+        { label: t('nav.notificationSubscriptions'), href: '/notifications/subscriptions' },
+      ],
+    },
+    {
+      label: t('nav.devops'),
+      icon: <GitBranch className="h-4 w-4" />,
+      items: [
+        { label: t('nav.pipelines'), href: '/devops/pipelines' },
+        { label: t('nav.gitRepositories'), href: '/devops/git-repositories' },
+        { label: t('nav.argocd'), href: '/devops/argocd' },
+      ],
+    },
+    {
+      label: t('nav.appstore'),
+      icon: <Package className="h-4 w-4" />,
+      items: [
+        { label: t('nav.catalog'), href: '/appstore' },
+        { label: t('nav.installedApps'), href: '/appstore/releases' },
+        { label: t('nav.chartRepositories'), href: '/appstore/repositories' },
+      ],
+    },
+    {
+      label: t('nav.edge'),
+      icon: <Radio className="h-4 w-4" />,
+      items: [
+        { label: t('nav.edgeNodes'), href: '/edge/nodes' },
+        { label: t('nav.devices'), href: '/edge/devices' },
+        { label: t('nav.deviceModels'), href: '/edge/device-models' },
+      ],
+    },
   ];
 
   if (sidebarCollapsed) {
@@ -98,13 +150,27 @@ export function Sidebar() {
         </div>
         <nav className="flex flex-col items-center gap-2 p-2">
           <Link to="/dashboard">
-            <Button variant={location.pathname === '/dashboard' ? 'secondary' : 'ghost'} size="icon">
+            <Button
+              variant={location.pathname === '/dashboard' ? 'secondary' : 'ghost'}
+              size="icon"
+            >
               <LayoutDashboard className="h-4 w-4" />
             </Button>
           </Link>
           <Link to="/clusters">
-            <Button variant={location.pathname.startsWith('/clusters') ? 'secondary' : 'ghost'} size="icon">
+            <Button
+              variant={location.pathname.startsWith('/clusters') ? 'secondary' : 'ghost'}
+              size="icon"
+            >
               <Server className="h-4 w-4" />
+            </Button>
+          </Link>
+          <Link to="/workspaces">
+            <Button
+              variant={location.pathname.startsWith('/workspaces') ? 'secondary' : 'ghost'}
+              size="icon"
+            >
+              <Layers className="h-4 w-4" />
             </Button>
           </Link>
         </nav>
@@ -136,13 +202,21 @@ export function Sidebar() {
             label={t('nav.clusters')}
             active={location.pathname.startsWith('/clusters')}
           />
+          <SidebarLink
+            href="/workspaces"
+            icon={<Layers className="h-4 w-4" />}
+            label={t('nav.workspaces')}
+            active={location.pathname.startsWith('/workspaces')}
+          />
+          <SidebarLink
+            href="/audit-logs"
+            icon={<FileText className="h-4 w-4" />}
+            label={t('nav.auditLogs')}
+            active={location.pathname.startsWith('/audit-logs')}
+          />
 
           {navGroups.map((group) => (
-            <SidebarGroup
-              key={group.label}
-              group={group}
-              currentPath={location.pathname}
-            />
+            <SidebarGroup key={group.label} group={group} currentPath={location.pathname} />
           ))}
         </nav>
       </ScrollArea>

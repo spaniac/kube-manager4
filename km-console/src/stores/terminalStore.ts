@@ -36,9 +36,7 @@ export const useTerminalStore = create<TerminalStore>()((set, get) => ({
     set({
       sessions: filtered,
       activeSessionId:
-        current.activeSessionId === sessionId
-          ? (filtered[0]?.id ?? null)
-          : current.activeSessionId,
+        current.activeSessionId === sessionId ? (filtered[0]?.id ?? null) : current.activeSessionId,
     });
   },
 

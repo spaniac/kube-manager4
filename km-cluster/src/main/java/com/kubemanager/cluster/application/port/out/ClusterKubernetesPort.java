@@ -14,6 +14,13 @@ public interface ClusterKubernetesPort {
             String errorMessage
     ) {}
 
+    record ClusterMetrics(
+            int totalPods,
+            int runningPods,
+            double cpuUsagePercent,
+            double memoryUsagePercent
+    ) {}
+
     K8sConnectionResult testConnection(String kubeconfig);
 
     K8sConnectionResult checkHealth(String clusterId);
@@ -25,4 +32,6 @@ public interface ClusterKubernetesPort {
     void registerClient(String clusterId, String kubeconfig);
 
     void deregisterClient(String clusterId);
+
+    ClusterMetrics getClusterMetrics(String clusterId);
 }

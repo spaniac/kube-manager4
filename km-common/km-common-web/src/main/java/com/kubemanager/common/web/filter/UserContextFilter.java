@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import com.kubemanager.common.core.constant.Headers;
+import com.kubemanager.common.security.context.SecurityContextHolder;
 import com.kubemanager.common.web.context.UserContext;
 
 import jakarta.servlet.FilterChain;
@@ -36,6 +37,11 @@ public class UserContextFilter extends OncePerRequestFilter {
 
         UserContext ctx = new UserContext(userId, username, roles);
 
+        if (userId != null && !userId.isBlank()) {
+            SecurityContextHolder.set(
+                    new SecurityContextHolder.UserPrincipal(userId, username, roles));
+        }
+
         final FilterChain chain = filterChain;
         final HttpServletRequest req = request;
         final HttpServletResponse res = response;
@@ -56,6 +62,8 @@ public class UserContextFilter extends OncePerRequestFilter {
                 throw servletEx;
             }
             throw e;
+        } finally {
+            SecurityContextHolder.clear();
         }
     }
 }

@@ -2,6 +2,7 @@ dependencies {
     implementation(project(":km-common:km-common-core"))
     implementation(project(":km-common:km-common-security"))
     implementation(project(":km-common:km-common-web"))
+    implementation(project(":km-common:km-common-messaging"))
 
     implementation(rootProject.libs.spring.boot.starter.web)
     implementation(rootProject.libs.spring.boot.starter.data.jpa)

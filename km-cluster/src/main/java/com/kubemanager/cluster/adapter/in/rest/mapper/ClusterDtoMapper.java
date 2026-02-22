@@ -64,7 +64,12 @@ public interface ClusterDtoMapper {
     default ClusterSummaryResponse toSummaryResponse(GetClusterSummaryUseCase.ClusterSummary summary) {
         return new ClusterSummaryResponse(
                 summary.totalClusters(),
+                summary.connectedClusters(),
                 summary.totalNodes(),
+                summary.totalPods(),
+                summary.runningPods(),
+                summary.cpuUsagePercent(),
+                summary.memoryUsagePercent(),
                 summary.countByStatus()
         );
     }

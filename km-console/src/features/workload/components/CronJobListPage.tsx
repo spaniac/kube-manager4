@@ -22,7 +22,11 @@ export function Component() {
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">{t('workload.cronjob.title')}</h1>
-      {data?.items.length ? <CronJobList cronJobs={data.items} /> : <EmptyState title={t('common.noData')} />}
+      {data?.items.length ? (
+        <CronJobList cronJobs={data.items} />
+      ) : (
+        <EmptyState title={t('common.noData')} />
+      )}
     </div>
   );
 }

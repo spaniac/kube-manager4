@@ -1,6 +1,7 @@
 package com.kubemanager.cluster.application.service;
 
 import com.kubemanager.cluster.application.port.in.DeregisterClusterUseCase;
+import com.kubemanager.cluster.application.port.in.GetClusterKubeconfigUseCase;
 import com.kubemanager.cluster.application.port.in.GetClusterSummaryUseCase;
 import com.kubemanager.cluster.application.port.in.GetClusterUseCase;
 import com.kubemanager.cluster.application.port.in.ListClustersUseCase;
@@ -33,13 +34,15 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 
 @Service
 @Slf4j
 @RequiredArgsConstructor
 public class ClusterService implements RegisterClusterUseCase, DeregisterClusterUseCase,
-        GetClusterUseCase, ListClustersUseCase, UpdateClusterUseCase, GetClusterSummaryUseCase {
+        GetClusterUseCase, ListClustersUseCase, UpdateClusterUseCase, GetClusterSummaryUseCase,
+        GetClusterKubeconfigUseCase {
 
     private final ClusterPersistencePort persistencePort;
     private final ClusterKubernetesPort kubernetesPort;
@@ -208,15 +211,63 @@ public class ClusterService implements RegisterClusterUseCase, DeregisterCluster
     public ClusterSummary getSummary() {
         Map<String, Long> countByStatus = persistencePort.countByStatus();
         long totalClusters = countByStatus.values().stream().mapToLong(Long::longValue).sum();
+        long connectedClusters = countByStatus.getOrDefault(ClusterStatus.CONNECTED.name(), 0L);
         long totalNodes = persistencePort.countTotalNodes();
 
-        return new ClusterSummary(totalClusters, totalNodes, countByStatus);
+        // Aggregate metrics from all connected clusters
+        long totalPods = 0;
+        long runningPods = 0;
+        double cpuUsageSum = 0;
+        double memUsageSum = 0;
+        int metricsCount = 0;
+
+        List<com.kubemanager.cluster.domain.model.Cluster> activeClusters = persistencePort.findAllActive();
+        for (var cluster : activeClusters) {
+            if (cluster.isConnected()) {
+                try {
+                    var metrics = kubernetesPort.getClusterMetrics(String.valueOf(cluster.id()));
+                    totalPods += metrics.totalPods();
+                    runningPods += metrics.runningPods();
+                    cpuUsageSum += metrics.cpuUsagePercent();
+                    memUsageSum += metrics.memoryUsagePercent();
+                    metricsCount++;
+                } catch (Exception e) {
+                    log.debug("Could not get metrics for cluster {}: {}", cluster.id(), e.getMessage());
+                }
+            }
+        }
+
+        double avgCpuUsage = metricsCount > 0 ? cpuUsageSum / metricsCount : 0.0;
+        double avgMemUsage = metricsCount > 0 ? memUsageSum / metricsCount : 0.0;
+
+        return new ClusterSummary(totalClusters, connectedClusters, totalNodes,
+                totalPods, runningPods, avgCpuUsage, avgMemUsage, countByStatus);
     }
 
     private Cluster findActiveCluster(Long clusterId) {
         return persistencePort.findById(clusterId)
                 .filter(c -> !c.isDeleted())
                 .orElseThrow(() -> new NotFoundException(ClusterErrorCode.CLUSTER_NOT_FOUND));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public String getKubeconfig(Long clusterId) {
+        var cluster = findActiveCluster(clusterId);
+        return encryptionPort.decrypt(cluster.kubeconfigEncrypted());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ClusterKubeconfigInfo> getAllActiveKubeconfigs() {
+        return persistencePort.findAllActive().stream()
+                .map(cluster -> new ClusterKubeconfigInfo(
+                        cluster.id(),
+                        cluster.name(),
+                        cluster.status().name(),
+                        encryptionPort.decrypt(cluster.kubeconfigEncrypted())
+                ))
+                .toList();
     }
 
     private void validateKubeconfig(String kubeconfig) {

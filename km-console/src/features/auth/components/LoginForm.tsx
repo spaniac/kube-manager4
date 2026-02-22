@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -18,12 +19,10 @@ import {
 import { authApi } from '../api/authApi';
 import { useAuthStore } from '../stores/authStore';
 
-const loginSchema = z.object({
-  username: z.string().min(1, '사용자명을 입력하세요.'),
-  password: z.string().min(1, '비밀번호를 입력하세요.'),
-});
-
-type LoginFormData = z.infer<typeof loginSchema>;
+type LoginFormData = {
+  username: string;
+  password: string;
+};
 
 export function LoginForm() {
   const { t } = useTranslation();
@@ -33,6 +32,11 @@ export function LoginForm() {
   const setUser = useAuthStore((s) => s.setUser);
 
   const from = (location.state as { from?: { pathname: string } })?.from?.pathname ?? '/dashboard';
+
+  const loginSchema = useMemo(() => z.object({
+    username: z.string().min(1, t('validation.usernameRequired')),
+    password: z.string().min(1, t('validation.passwordRequired')),
+  }), [t]);
 
   const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),

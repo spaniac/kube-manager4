@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -26,27 +27,29 @@ import {
 import { queryKeys } from '@/lib/query/queryKeys';
 import { clusterApi } from '../api/clusterApi';
 
-const registerClusterSchema = z.object({
-  name: z
-    .string()
-    .min(1, '클러스터 이름은 필수입니다.')
-    .max(100)
-    .regex(/^[a-z0-9][a-z0-9-]*[a-z0-9]$/, 'K8s 네이밍 규칙을 따라야 합니다.'),
-  displayName: z.string().max(200).optional(),
-  description: z.string().max(500).optional(),
-  type: z.enum(['K8S', 'KUBEEDGE']),
-  connectionType: z.enum(['DIRECT', 'TUNNEL']),
-  kubeConfig: z
-    .string()
-    .min(1, 'Kubeconfig는 필수입니다.'),
-});
-
-type RegisterClusterFormData = z.infer<typeof registerClusterSchema>;
-
 export function ClusterRegisterForm() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+
+  const registerClusterSchema = useMemo(
+    () =>
+      z.object({
+        name: z
+          .string()
+          .min(1, t('validation.clusterNameRequired'))
+          .max(100)
+          .regex(/^[a-z0-9][a-z0-9-]*[a-z0-9]$/, t('validation.clusterNamePattern')),
+        displayName: z.string().max(200).optional(),
+        description: z.string().max(500).optional(),
+        type: z.enum(['K8S', 'KUBEEDGE']),
+        connectionType: z.enum(['DIRECT', 'TUNNEL']),
+        kubeconfig: z.string().min(1, t('validation.kubeconfigRequired')),
+      }),
+    [t],
+  );
+
+  type RegisterClusterFormData = z.infer<typeof registerClusterSchema>;
 
   const form = useForm<RegisterClusterFormData>({
     resolver: zodResolver(registerClusterSchema),
@@ -56,7 +59,7 @@ export function ClusterRegisterForm() {
       description: '',
       type: 'K8S',
       connectionType: 'DIRECT',
-      kubeConfig: '',
+      kubeconfig: '',
     },
   });
 
@@ -99,7 +102,7 @@ export function ClusterRegisterForm() {
             <FormItem>
               <FormLabel>{t('cluster.displayName')}</FormLabel>
               <FormControl>
-                <Input placeholder="My Production Cluster" {...field} />
+                <Input placeholder={t('cluster.displayNamePlaceholder')} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -110,7 +113,7 @@ export function ClusterRegisterForm() {
           name="type"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Type</FormLabel>
+              <FormLabel>{t('cluster.type')}</FormLabel>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
                   <SelectTrigger>
@@ -139,8 +142,8 @@ export function ClusterRegisterForm() {
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  <SelectItem value="DIRECT">Direct</SelectItem>
-                  <SelectItem value="TUNNEL">Tunnel</SelectItem>
+                  <SelectItem value="DIRECT">{t('cluster.connectionTypeDirect')}</SelectItem>
+                  <SelectItem value="TUNNEL">{t('cluster.connectionTypeTunnel')}</SelectItem>
                 </SelectContent>
               </Select>
               <FormMessage />
@@ -149,7 +152,7 @@ export function ClusterRegisterForm() {
         />
         <FormField
           control={form.control}
-          name="kubeConfig"
+          name="kubeconfig"
           render={({ field }) => (
             <FormItem>
               <FormLabel>{t('cluster.kubeconfig')}</FormLabel>

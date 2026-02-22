@@ -1,9 +1,5 @@
-import {
-  flexRender,
-  getCoreRowModel,
-  useReactTable,
-  type ColumnDef,
-} from '@tanstack/react-table';
+import { useTranslation } from 'react-i18next';
+import { flexRender, getCoreRowModel, useReactTable, type ColumnDef } from '@tanstack/react-table';
 import {
   Table,
   TableBody,
@@ -21,6 +17,7 @@ type ResourceTableProps<TData> = {
 };
 
 export function ResourceTable<TData>({ data, columns, onRowClick }: ResourceTableProps<TData>) {
+  const { t } = useTranslation();
   const table = useReactTable({
     data,
     columns,
@@ -31,7 +28,7 @@ export function ResourceTable<TData>({ data, columns, onRowClick }: ResourceTabl
   });
 
   if (data.length === 0) {
-    return <EmptyState title="데이터가 없습니다." />;
+    return <EmptyState title={t('common.noData')} />;
   }
 
   return (

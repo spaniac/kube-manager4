@@ -1,4 +1,5 @@
 import { Component, type ReactNode } from 'react';
+import i18next from 'i18next';
 import { Button } from '@/components/ui/button';
 
 type ErrorBoundaryProps = {
@@ -23,10 +24,10 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       return (
         this.props.fallback ?? (
           <div className="flex flex-col items-center justify-center gap-4 p-8">
-            <h2 className="text-xl font-semibold">문제가 발생했습니다</h2>
+            <h2 className="text-xl font-semibold">{i18next.t('error.generic')}</h2>
             <p className="text-[hsl(var(--muted-foreground))]">{this.state.error?.message}</p>
             <Button onClick={() => this.setState({ hasError: false, error: null })}>
-              다시 시도
+              {i18next.t('common.retry')}
             </Button>
           </div>
         )

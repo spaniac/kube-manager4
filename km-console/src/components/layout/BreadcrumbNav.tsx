@@ -1,35 +1,57 @@
+import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 
-const ROUTE_LABELS: Record<string, string> = {
-  dashboard: '대시보드',
-  clusters: '클러스터',
-  register: '등록',
-  workloads: '워크로드',
-  deployments: '디플로이먼트',
-  pods: '파드',
-  statefulsets: '스테이트풀셋',
-  daemonsets: '데몬셋',
-  jobs: '잡',
-  cronjobs: '크론잡',
-  network: '네트워크',
-  services: '서비스',
-  ingresses: '인그레스',
-  'network-policies': '네트워크 정책',
-  storage: '스토리지',
-  'persistent-volumes': '영구 볼륨',
-  'persistent-volume-claims': '영구 볼륨 클레임',
-  'storage-classes': '스토리지 클래스',
-  configuration: '설정',
-  configmaps: '컨피그맵',
-  secrets: '시크릿',
-  access: '접근 제어',
-  users: '사용자',
-  roles: '역할',
-  nodes: '노드',
+const SEGMENT_KEYS: Record<string, string> = {
+  dashboard: 'nav.dashboard',
+  clusters: 'nav.clusters',
+  register: 'common.register',
+  workloads: 'nav.workloads',
+  deployments: 'nav.deployments',
+  pods: 'nav.pods',
+  statefulsets: 'nav.statefulsets',
+  daemonsets: 'nav.daemonsets',
+  jobs: 'nav.jobs',
+  cronjobs: 'nav.cronjobs',
+  network: 'nav.network',
+  services: 'nav.services',
+  ingresses: 'nav.ingresses',
+  'network-policies': 'nav.networkPolicies',
+  storage: 'nav.storage',
+  'persistent-volumes': 'nav.persistentVolumes',
+  'persistent-volume-claims': 'nav.persistentVolumeClaims',
+  'storage-classes': 'nav.storageClasses',
+  configuration: 'nav.configuration',
+  configmaps: 'nav.configmaps',
+  secrets: 'nav.secrets',
+  access: 'nav.accessControl',
+  users: 'nav.users',
+  roles: 'nav.roles',
+  nodes: 'cluster.nodes',
+  monitoring: 'nav.monitoring',
+  'alert-rules': 'nav.alertRules',
+  'active-alerts': 'nav.activeAlerts',
+  notifications: 'nav.notifications',
+  channels: 'nav.notificationChannels',
+  subscriptions: 'nav.notificationSubscriptions',
+  workspaces: 'nav.workspaces',
+  'audit-logs': 'nav.auditLogs',
+  devops: 'nav.devops',
+  pipelines: 'nav.pipelines',
+  'git-repos': 'nav.gitRepositories',
+  argocd: 'nav.argocd',
+  appstore: 'nav.appstore',
+  catalog: 'nav.catalog',
+  'installed-apps': 'nav.installedApps',
+  'chart-repos': 'nav.chartRepositories',
+  edge: 'nav.edge',
+  'edge-nodes': 'nav.edgeNodes',
+  devices: 'nav.devices',
+  'device-models': 'nav.deviceModels',
 };
 
 export function BreadcrumbNav() {
+  const { t } = useTranslation();
   const location = useLocation();
   const segments = location.pathname.split('/').filter(Boolean);
 
@@ -39,7 +61,7 @@ export function BreadcrumbNav() {
     <nav className="flex items-center gap-1 text-sm text-[hsl(var(--muted-foreground))]">
       {segments.map((segment, index) => {
         const path = `/${segments.slice(0, index + 1).join('/')}`;
-        const label = ROUTE_LABELS[segment] ?? segment;
+        const label = SEGMENT_KEYS[segment] ? t(SEGMENT_KEYS[segment]) : segment;
         const isLast = index === segments.length - 1;
 
         return (

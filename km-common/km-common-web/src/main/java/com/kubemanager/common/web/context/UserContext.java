@@ -10,7 +10,7 @@ public record UserContext(
     private static final ScopedValue<UserContext> CURRENT = ScopedValue.newInstance();
 
     public static UserContext current() {
-        return CURRENT.get();
+        return CURRENT.orElse(null);
     }
 
     public static void run(UserContext ctx, Runnable action) {
@@ -18,7 +18,9 @@ public record UserContext(
     }
 
     public boolean hasRole(String role) {
-        return roles != null && roles.contains(role);
+        return roles != null && roles.stream()
+                .map(r -> r.toUpperCase().replace("-", "_"))
+                .anyMatch(r -> r.equals(role));
     }
 
     public boolean isPlatformAdmin() {

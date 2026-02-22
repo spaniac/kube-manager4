@@ -34,6 +34,8 @@ export function useK8sWatch<T extends { metadata: { name: string; uid: string } 
     const params = new URLSearchParams();
     if (namespace) params.set('namespace', namespace);
     if (labelSelector) params.set('labelSelector', labelSelector);
+    const token = localStorage.getItem('km-access-token');
+    if (token) params.set('token', token);
 
     const url = `/api/v1/clusters/${clusterId}/watch/${kind}?${params.toString()}`;
     const es = new EventSource(url);
@@ -91,9 +93,7 @@ function updateResourceList<T extends { metadata: { name: string; uid: string } 
     case 'DELETED':
       return {
         ...current,
-        items: current.items.filter(
-          (item) => item.metadata.uid !== event.object.metadata.uid,
-        ),
+        items: current.items.filter((item) => item.metadata.uid !== event.object.metadata.uid),
       };
   }
 }

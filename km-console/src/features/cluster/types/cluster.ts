@@ -14,15 +14,7 @@ export type ClusterInfo = {
   createdAt: string;
 };
 
-export type ClusterHealth = {
-  clusterId: string;
-  status: string;
-  apiServerHealthy: boolean;
-  etcdHealthy: boolean;
-  schedulerHealthy: boolean;
-  controllerManagerHealthy: boolean;
-  checkedAt: string;
-};
+export type ClusterHealth = ClusterInfo;
 
 export type RegisterClusterRequest = {
   name: string;
@@ -30,7 +22,7 @@ export type RegisterClusterRequest = {
   description?: string;
   type: 'K8S' | 'KUBEEDGE';
   connectionType: 'DIRECT' | 'TUNNEL';
-  kubeConfig: string;
+  kubeconfig: string;
   labels?: Record<string, string>;
 };
 
@@ -40,17 +32,22 @@ export type UpdateClusterRequest = {
   labels?: Record<string, string>;
 };
 
+export type NodeResources = {
+  cpu: string;
+  memory: string;
+  pods: string;
+};
+
 export type NodeInfo = {
   name: string;
-  uid: string;
   status: string;
   roles: string[];
   kubeletVersion: string;
   osImage: string;
   containerRuntime: string;
-  allocatable: Record<string, string>;
-  capacity: Record<string, string>;
-  createdAt: string;
+  allocatable: NodeResources;
+  capacity: NodeResources;
+  labels?: Record<string, string>;
 };
 
 export type ClusterSummary = {
@@ -58,6 +55,8 @@ export type ClusterSummary = {
   connectedClusters: number;
   totalNodes: number;
   totalPods: number;
+  runningPods: number;
   cpuUsagePercent: number;
   memoryUsagePercent: number;
+  countByStatus: Record<string, number>;
 };

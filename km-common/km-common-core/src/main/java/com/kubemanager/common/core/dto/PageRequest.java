@@ -4,14 +4,14 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 
 public record PageRequest(
-    @Min(1) int page,
-    @Min(1) @Max(100) int size,
+    @Min(1) Integer page,
+    @Min(1) @Max(100) Integer size,
     String sort,
     String search
 ) {
     public PageRequest {
-        if (page <= 0) page = 1;
-        if (size <= 0) size = 20;
+        if (page == null || page <= 0) page = 1;
+        if (size == null || size <= 0) size = 20;
     }
 
     public PageRequest() {

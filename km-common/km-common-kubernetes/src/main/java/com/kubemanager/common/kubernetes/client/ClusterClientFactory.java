@@ -3,11 +3,14 @@ package com.kubemanager.common.kubernetes.client;
 import io.fabric8.kubernetes.client.Config;
 import io.fabric8.kubernetes.client.KubernetesClient;
 import io.fabric8.kubernetes.client.KubernetesClientBuilder;
+import io.fabric8.kubernetes.client.jdkhttp.JdkHttpClientFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.concurrent.Executors;
 
 @Component
+@Slf4j
 public class ClusterClientFactory {
 
     /**
@@ -19,8 +22,11 @@ public class ClusterClientFactory {
         config.setRequestTimeout(30_000);
         config.setConnectionTimeout(10_000);
 
+        log.debug("Creating K8s client: masterUrl={}", config.getMasterUrl());
+
         return new KubernetesClientBuilder()
                 .withConfig(config)
+                .withHttpClientFactory(new JdkHttpClientFactory())
                 .withTaskExecutor(Executors.newVirtualThreadPerTaskExecutor())
                 .build();
     }
@@ -30,6 +36,7 @@ public class ClusterClientFactory {
      */
     public KubernetesClient createInCluster() {
         return new KubernetesClientBuilder()
+                .withHttpClientFactory(new JdkHttpClientFactory())
                 .withTaskExecutor(Executors.newVirtualThreadPerTaskExecutor())
                 .build();
     }

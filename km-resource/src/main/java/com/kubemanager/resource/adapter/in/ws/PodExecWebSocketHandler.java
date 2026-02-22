@@ -1,7 +1,7 @@
 package com.kubemanager.resource.adapter.in.ws;
 
-import com.kubemanager.resource.adapter.out.kubernetes.KubernetesExecAdapter;
 import com.kubemanager.resource.application.port.in.ExecPodUseCase;
+import com.kubemanager.resource.application.port.out.KubernetesExecPort;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,7 +21,7 @@ import java.util.Map;
 public class PodExecWebSocketHandler extends TextWebSocketHandler {
 
     private final ExecPodUseCase execPodUseCase;
-    private final KubernetesExecAdapter kubernetesExecAdapter;
+    private final KubernetesExecPort kubernetesExecPort;
 
     @Override
     public void afterConnectionEstablished(WebSocketSession session) {
@@ -56,18 +56,18 @@ public class PodExecWebSocketHandler extends TextWebSocketHandler {
 
     @Override
     protected void handleTextMessage(WebSocketSession session, TextMessage message) {
-        kubernetesExecAdapter.sendInput(session.getId(), message.getPayload());
+        kubernetesExecPort.sendInput(session.getId(), message.getPayload());
     }
 
     @Override
     public void afterConnectionClosed(WebSocketSession session, CloseStatus status) {
-        kubernetesExecAdapter.cleanup(session.getId());
+        kubernetesExecPort.cleanup(session.getId());
         log.debug("WebSocket exec session closed: {} ({})", session.getId(), status);
     }
 
     @Override
     public void handleTransportError(WebSocketSession session, Throwable exception) {
         log.error("WebSocket transport error for session {}: {}", session.getId(), exception.getMessage());
-        kubernetesExecAdapter.cleanup(session.getId());
+        kubernetesExecPort.cleanup(session.getId());
     }
 }

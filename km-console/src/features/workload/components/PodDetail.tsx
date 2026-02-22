@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { StatusBadge } from '@/components/shared/StatusBadge';
@@ -12,6 +13,7 @@ type PodDetailProps = {
 };
 
 export function PodDetail({ pod, clusterId }: PodDetailProps) {
+  const { t } = useTranslation();
   const firstContainer = pod.spec.containers[0]?.name ?? '';
 
   return (
@@ -26,23 +28,23 @@ export function PodDetail({ pod, clusterId }: PodDetailProps) {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">개요</CardTitle>
+          <CardTitle className="text-base">{t('common.overview')}</CardTitle>
         </CardHeader>
         <CardContent className="grid grid-cols-2 gap-4 text-sm md:grid-cols-4">
           <div>
-            <span className="text-[hsl(var(--muted-foreground))]">Ready</span>
+            <span className="text-[hsl(var(--muted-foreground))]">{t('common.ready')}</span>
             <p className="font-medium">{getPodReadyCount(pod)}</p>
           </div>
           <div>
-            <span className="text-[hsl(var(--muted-foreground))]">재시작</span>
+            <span className="text-[hsl(var(--muted-foreground))]">{t('workload.pod.restarts')}</span>
             <p className="font-medium">{getPodRestartCount(pod)}</p>
           </div>
           <div>
-            <span className="text-[hsl(var(--muted-foreground))]">노드</span>
+            <span className="text-[hsl(var(--muted-foreground))]">{t('workload.pod.node')}</span>
             <p className="font-medium">{pod.spec.nodeName ?? '-'}</p>
           </div>
           <div>
-            <span className="text-[hsl(var(--muted-foreground))]">Age</span>
+            <span className="text-[hsl(var(--muted-foreground))]">{t('common.createdAt')}</span>
             <p className="font-medium">{formatAge(pod.metadata.creationTimestamp)}</p>
           </div>
         </CardContent>
@@ -50,9 +52,9 @@ export function PodDetail({ pod, clusterId }: PodDetailProps) {
 
       <Tabs defaultValue="logs">
         <TabsList>
-          <TabsTrigger value="logs">로그</TabsTrigger>
-          <TabsTrigger value="terminal">터미널</TabsTrigger>
-          <TabsTrigger value="containers">컨테이너</TabsTrigger>
+          <TabsTrigger value="logs">{t('workload.pod.logs')}</TabsTrigger>
+          <TabsTrigger value="terminal">{t('workload.pod.exec')}</TabsTrigger>
+          <TabsTrigger value="containers">{t('workload.pod.containers')}</TabsTrigger>
         </TabsList>
         <TabsContent value="logs">
           <LogViewer

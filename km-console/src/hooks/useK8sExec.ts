@@ -29,6 +29,8 @@ export function useK8sExec({
       const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
       const wsHost = window.location.host;
       const params = new URLSearchParams({ container: containerName, shell });
+      const token = localStorage.getItem('km-access-token');
+      if (token) params.set('token', token);
       const url = `${wsProtocol}//${wsHost}/api/v1/clusters/${clusterId}/k8s/namespaces/${namespace}/pods/${podName}/exec?${params.toString()}`;
 
       const ws = new WebSocket(url);

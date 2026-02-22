@@ -79,7 +79,13 @@ type K8sDeploymentStatus = {
   availableReplicas?: number;
   unavailableReplicas?: number;
   updatedReplicas?: number;
-  conditions?: Array<{ type: string; status: string; reason?: string; message?: string; lastTransitionTime?: string }>;
+  conditions?: Array<{
+    type: string;
+    status: string;
+    reason?: string;
+    message?: string;
+    lastTransitionTime?: string;
+  }>;
 };
 
 type K8sDeployment = {
@@ -97,7 +103,13 @@ type K8sService = {
   spec: {
     type: string;
     selector?: Record<string, string>;
-    ports: Array<{ port: number; targetPort: number | string; protocol?: string; name?: string; nodePort?: number }>;
+    ports: Array<{
+      port: number;
+      targetPort: number | string;
+      protocol?: string;
+      name?: string;
+      nodePort?: number;
+    }>;
     clusterIP?: string;
     externalIPs?: string[];
     loadBalancerIP?: string;

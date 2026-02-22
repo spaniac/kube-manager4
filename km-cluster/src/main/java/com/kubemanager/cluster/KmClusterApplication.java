@@ -17,7 +17,8 @@ import org.springframework.context.annotation.ComponentScan;
         "com.kubemanager.cluster",
         "com.kubemanager.common.web",
         "com.kubemanager.common.security",
-        "com.kubemanager.common.kubernetes"
+        "com.kubemanager.common.kubernetes",
+        "com.kubemanager.common.messaging"
 })
 @ConfigurationPropertiesScan(basePackages = {
         "com.kubemanager.cluster.config",

@@ -73,5 +73,29 @@ subprojects {
         testAnnotationProcessor(rootProject.libs.lombok)
 
         testImplementation(rootProject.libs.spring.boot.starter.test)
+        testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    }
+
+    // JaCoCo
+    apply(plugin = "jacoco")
+
+    tasks.named<JacocoReport>("jacocoTestReport") {
+        dependsOn(tasks.test)
+        reports {
+            xml.required.set(true)
+            html.required.set(true)
+        }
+    }
+
+    // Checkstyle (km-common, km-gateway 제외)
+    if (!project.path.startsWith(":km-common") && project.name != "km-gateway") {
+        apply(plugin = "checkstyle")
+
+        configure<CheckstyleExtension> {
+            toolVersion = "10.20.1"
+            configFile = rootProject.file("config/checkstyle/checkstyle.xml")
+            isIgnoreFailures = true
+            maxWarnings = 0
+        }
     }
 }

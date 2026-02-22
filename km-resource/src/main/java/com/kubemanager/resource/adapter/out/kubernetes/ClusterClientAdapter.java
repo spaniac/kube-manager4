@@ -25,6 +25,13 @@ public class ClusterClientAdapter implements ClusterClientPort {
         KubernetesClient baseClient = clusterClientRegistry.getClient(clusterId);
         UserContext userContext = UserContext.current();
 
+        // PLATFORM_ADMIN uses the base client directly (service account credentials)
+        if (userContext == null || userContext.isPlatformAdmin()) {
+            log.debug("Using base client for cluster {} (platformAdmin={})",
+                    clusterId, userContext != null);
+            return baseClient;
+        }
+
         return impersonationHelper.configureImpersonation(
                 baseClient,
                 userContext.username(),

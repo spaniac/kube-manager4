@@ -38,3 +38,15 @@ export type ValidationError = {
   message: string;
   rejectedValue: unknown;
 };
+
+export function toPageResponse<T>(items: T[]): PageResponse<T> {
+  return {
+    items,
+    page: 1,
+    size: items.length,
+    totalItems: items.length,
+    totalPages: 1,
+    hasNext: false,
+    hasPrevious: false,
+  };
+}

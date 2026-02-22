@@ -49,11 +49,16 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
         }
 
         String authHeader = request.getHeaders().getFirst(HttpHeaders.AUTHORIZATION);
-        if (authHeader == null || !authHeader.startsWith(BEARER_PREFIX)) {
-            return writeErrorResponse(exchange, CommonErrorCode.UNAUTHORIZED);
+        String token;
+        if (authHeader != null && authHeader.startsWith(BEARER_PREFIX)) {
+            token = authHeader.substring(BEARER_PREFIX.length());
+        } else {
+            // Fallback to query parameter for WebSocket/SSE (browsers cannot set headers)
+            token = request.getQueryParams().getFirst("token");
+            if (token == null || token.isBlank()) {
+                return writeErrorResponse(exchange, CommonErrorCode.UNAUTHORIZED);
+            }
         }
-
-        String token = authHeader.substring(BEARER_PREFIX.length());
 
         if (!jwtTokenProvider.validateToken(token)) {
             return writeErrorResponse(exchange, CommonErrorCode.TOKEN_INVALID);

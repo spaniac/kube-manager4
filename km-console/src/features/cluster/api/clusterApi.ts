@@ -1,4 +1,5 @@
 import { apiClient } from '@/lib/api/client';
+import { toPageResponse } from '@/lib/api/types';
 import type { ApiResponse, PageResponse, PageParams } from '@/lib/api/types';
 import type {
   ClusterInfo,
@@ -18,9 +19,7 @@ export const clusterApi = {
   },
 
   getById: async (clusterId: string): Promise<ClusterInfo> => {
-    const response = await apiClient
-      .get(`clusters/${clusterId}`)
-      .json<ApiResponse<ClusterInfo>>();
+    const response = await apiClient.get(`clusters/${clusterId}`).json<ApiResponse<ClusterInfo>>();
     return response.data;
   },
 
@@ -52,14 +51,12 @@ export const clusterApi = {
   listNodes: async (clusterId: string, params?: PageParams): Promise<PageResponse<NodeInfo>> => {
     const response = await apiClient
       .get(`clusters/${clusterId}/nodes`, { searchParams: params as Record<string, string> })
-      .json<ApiResponse<PageResponse<NodeInfo>>>();
-    return response.data;
+      .json<ApiResponse<NodeInfo[]>>();
+    return toPageResponse(response.data);
   },
 
   getSummary: async (): Promise<ClusterSummary> => {
-    const response = await apiClient
-      .get('clusters/summary')
-      .json<ApiResponse<ClusterSummary>>();
+    const response = await apiClient.get('clusters/summary').json<ApiResponse<ClusterSummary>>();
     return response.data;
   },
 };

@@ -17,14 +17,60 @@ public class GatewayRouteConfig {
         String authUri = props.services().auth();
         String clusterUri = props.services().cluster();
         String resourceUri = props.services().resource();
+        String workspaceUri = props.services().workspace();
+        String monitorUri = props.services().monitor();
+        String loggingUri = props.services().logging();
+        String notificationUri = props.services().notification();
+        String devopsUri = props.services().devops();
+        String appstoreUri = props.services().appstore();
+        String edgeUri = props.services().edge();
 
         return builder.routes()
+
+                // DevOps service routes
+                .route("devops-service", r -> r
+                        .path("/api/v1/devops/**")
+                        .uri(devopsUri))
+
+                // AppStore service routes
+                .route("appstore-service", r -> r
+                        .path("/api/v1/appstore/**")
+                        .uri(appstoreUri))
+
+                // Edge service routes
+                .route("edge-service", r -> r
+                        .path("/api/v1/edge/**")
+                        .uri(edgeUri))
 
                 // Auth service routes
                 .route("auth-service", r -> r
                         .path("/api/v1/auth/**", "/api/v1/users/**",
                                 "/api/v1/roles/**", "/api/v1/role-bindings/**")
                         .uri(authUri))
+
+                // Workspace service routes (add BEFORE cluster routes)
+                .route("workspace-service", r -> r
+                        .path("/api/v1/workspaces/**")
+                        .uri(workspaceUri))
+
+                // Monitor service routes
+                .route("monitor-service", r -> r
+                        .path("/api/v1/monitoring/**")
+                        .uri(monitorUri))
+
+                // Logging service routes
+                .route("logging-service", r -> r
+                        .path("/api/v1/audit-logs/**", "/api/v1/logging/**")
+                        .uri(loggingUri))
+
+                // Notification service routes (SSE needs specific route)
+                .route("notification-sse-service", r -> r
+                        .path("/api/v1/notifications/me/stream")
+                        .uri(notificationUri))
+
+                .route("notification-service", r -> r
+                        .path("/api/v1/notifications/**")
+                        .uri(notificationUri))
 
                 // Resource service: k8s proxy (MUST be before cluster route)
                 .route("resource-k8s-service", r -> r

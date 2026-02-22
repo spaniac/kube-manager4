@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { Moon, Sun, LogOut, User } from 'lucide-react';
+import { BreadcrumbNav } from '@/components/layout/BreadcrumbNav';
 import { useTheme } from 'next-themes';
 import { Button } from '@/components/ui/button';
 import {
@@ -20,6 +21,7 @@ import {
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { useClusterStore } from '@/stores/clusterStore';
 import { useAuthStore } from '@/features/auth/stores/authStore';
+import { NotificationBell } from '@/features/notification/components/NotificationBell';
 
 export function Header() {
   const { t } = useTranslation();
@@ -46,6 +48,7 @@ export function Header() {
       </div>
 
       <div className="flex items-center gap-2">
+        <NotificationBell />
         <Button
           variant="ghost"
           size="icon"
@@ -53,7 +56,7 @@ export function Header() {
         >
           <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
           <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-          <span className="sr-only">Toggle theme</span>
+          <span className="sr-only">{t('header.toggleTheme')}</span>
         </Button>
 
         <DropdownMenu>
@@ -67,7 +70,7 @@ export function Header() {
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>
               <div className="flex flex-col space-y-1">
-                <p className="text-sm font-medium">{user?.displayName ?? 'User'}</p>
+                <p className="text-sm font-medium">{user?.displayName ?? t('common.user')}</p>
                 <p className="text-xs text-[hsl(var(--muted-foreground))]">{user?.email ?? ''}</p>
               </div>
             </DropdownMenuLabel>
@@ -86,8 +89,4 @@ export function Header() {
       </div>
     </header>
   );
-}
-
-function BreadcrumbNav() {
-  return <div />;
 }

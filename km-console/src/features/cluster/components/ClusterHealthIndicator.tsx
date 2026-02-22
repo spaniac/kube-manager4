@@ -1,4 +1,5 @@
-import { CheckCircle, XCircle, Loader2 } from 'lucide-react';
+import { CheckCircle, XCircle, AlertTriangle, Loader2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { ClusterHealth } from '../types/cluster';
 
 type ClusterHealthIndicatorProps = {
@@ -7,31 +8,45 @@ type ClusterHealthIndicatorProps = {
 };
 
 export function ClusterHealthIndicator({ health, isLoading }: ClusterHealthIndicatorProps) {
+  const { t } = useTranslation();
+
   if (isLoading) {
     return <Loader2 className="h-5 w-5 animate-spin text-[hsl(var(--muted-foreground))]" />;
   }
 
   if (!health) return null;
 
-  const checks = [
-    { label: 'API Server', healthy: health.apiServerHealthy },
-    { label: 'etcd', healthy: health.etcdHealthy },
-    { label: 'Scheduler', healthy: health.schedulerHealthy },
-    { label: 'Controller Manager', healthy: health.controllerManagerHealthy },
+  const statusConfig: Record<string, { icon: typeof CheckCircle; color: string; label: string }> = {
+    CONNECTED: { icon: CheckCircle, color: 'text-green-500', label: t('cluster.statusConnected') },
+    DEGRADED: { icon: AlertTriangle, color: 'text-yellow-500', label: t('cluster.statusDegraded') },
+    DISCONNECTED: { icon: XCircle, color: 'text-red-500', label: t('cluster.statusDisconnected') },
+    PENDING: { icon: Loader2, color: 'text-blue-500', label: t('cluster.statusPending') },
+  };
+
+  const defaultConfig = { icon: XCircle, color: 'text-red-500', label: t('cluster.statusDisconnected') };
+  const config = statusConfig[health.status] ?? defaultConfig;
+  const Icon = config.icon;
+
+  const details = [
+    { label: t('cluster.version'), value: health.version },
+    { label: t('cluster.nodeCount'), value: String(health.nodeCount) },
+    { label: 'API Server', value: health.apiServerUrl ?? '-' },
   ];
 
   return (
-    <div className="grid grid-cols-2 gap-3">
-      {checks.map((check) => (
-        <div key={check.label} className="flex items-center gap-2 text-sm">
-          {check.healthy ? (
-            <CheckCircle className="h-4 w-4 text-green-500" />
-          ) : (
-            <XCircle className="h-4 w-4 text-red-500" />
-          )}
-          <span>{check.label}</span>
-        </div>
-      ))}
+    <div className="space-y-3">
+      <div className="flex items-center gap-2">
+        <Icon className={`h-5 w-5 ${config.color}`} />
+        <span className="font-medium">{config.label}</span>
+      </div>
+      <div className="space-y-1">
+        {details.map((d) => (
+          <div key={d.label} className="flex justify-between text-sm">
+            <span className="text-[hsl(var(--muted-foreground))]">{d.label}</span>
+            <span>{d.value}</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

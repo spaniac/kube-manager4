@@ -10,7 +10,12 @@ type YamlEditorProps = {
   height?: string;
 };
 
-export function YamlEditor({ value, onChange, readOnly = false, height = '400px' }: YamlEditorProps) {
+export function YamlEditor({
+  value,
+  onChange,
+  readOnly = false,
+  height = '400px',
+}: YamlEditorProps) {
   return (
     <Suspense fallback={<LoadingSkeleton type="chart" />}>
       <MonacoEditor

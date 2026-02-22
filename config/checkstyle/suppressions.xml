@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC
+    "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+    "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+
+<suppressions>
+  <!-- Suppress all checks on generated sources -->
+  <suppress files="[\\/]generated[\\/]" checks=".*"/>
+  <suppress files="[\\/]generated-sources[\\/]" checks=".*"/>
+
+  <!-- Suppress all checks on test files -->
+  <suppress files=".*Test\.java$" checks="MagicNumber|MethodLength|LineLength"/>
+  <suppress files=".*Tests\.java$" checks="MagicNumber|MethodLength|LineLength"/>
+
+  <!-- Suppress naming checks for test methods (underscores allowed) -->
+  <suppress files=".*Test\.java$" checks="MethodName"/>
+  <suppress files=".*Tests\.java$" checks="MethodName"/>
+</suppressions>

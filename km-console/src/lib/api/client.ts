@@ -74,9 +74,14 @@ export const apiClient = ky.create({
       async (request, _options, response) => {
         if (response.status === 401 && !request.url.includes('/auth/')) {
           const refreshed = await tryRefreshToken();
-          if (!refreshed) {
-            window.location.href = '/login';
+          if (refreshed) {
+            const token = localStorage.getItem('km-access-token');
+            if (token) {
+              request.headers.set('Authorization', `Bearer ${token}`);
+            }
+            return ky(request);
           }
+          window.location.href = '/login';
         }
       },
     ],

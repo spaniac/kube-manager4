@@ -9,7 +9,8 @@ import org.springframework.context.annotation.ComponentScan;
 @ComponentScan(basePackages = {
         "com.kubemanager.auth",
         "com.kubemanager.common.web",
-        "com.kubemanager.common.security"
+        "com.kubemanager.common.security",
+        "com.kubemanager.common.messaging"
 })
 @ConfigurationPropertiesScan(basePackages = {
         "com.kubemanager.auth.config",

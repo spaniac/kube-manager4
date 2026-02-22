@@ -9,16 +9,25 @@ import { Badge } from '@/components/ui/badge';
 import { accessControlApi } from '../api/accessControlApi';
 import type { Role } from '../types/accessControl';
 
-const columns: ColumnDef<Role, unknown>[] = [
-  { accessorKey: 'name', header: '이름' },
-  { accessorKey: 'displayName', header: '표시 이름' },
-  { accessorKey: 'description', header: '설명' },
-  { id: 'system', header: '유형', cell: ({ row }) => row.original.isSystem ? <Badge variant="secondary">시스템</Badge> : <Badge variant="outline">사용자</Badge> },
-  { id: 'permissions', header: '권한 수', cell: ({ row }) => row.original.permissions.length },
-];
-
 export function Component() {
   const { t } = useTranslation();
+
+  const columns: ColumnDef<Role, unknown>[] = [
+    { accessorKey: 'name', header: t('common.name') },
+    { accessorKey: 'displayName', header: t('accessControl.roleDisplayName') },
+    { accessorKey: 'description', header: t('common.description') },
+    {
+      id: 'system',
+      header: t('common.type'),
+      cell: ({ row }) =>
+        row.original.isSystem ? (
+          <Badge variant="secondary">{t('accessControl.roleTypeSystem')}</Badge>
+        ) : (
+          <Badge variant="outline">{t('accessControl.roleTypeCustom')}</Badge>
+        ),
+    },
+    { id: 'permissions', header: t('accessControl.permissionCount'), cell: ({ row }) => row.original.permissions.length },
+  ];
   const { data, isLoading } = useQuery({
     queryKey: queryKeys.roles.list(),
     queryFn: () => accessControlApi.listRoles(),
@@ -29,7 +38,11 @@ export function Component() {
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">{t('nav.roles')}</h1>
-      {data?.items.length ? <ResourceTable data={data.items} columns={columns} /> : <EmptyState title={t('common.noData')} />}
+      {data?.items.length ? (
+        <ResourceTable data={data.items} columns={columns} />
+      ) : (
+        <EmptyState title={t('common.noData')} />
+      )}
     </div>
   );
 }

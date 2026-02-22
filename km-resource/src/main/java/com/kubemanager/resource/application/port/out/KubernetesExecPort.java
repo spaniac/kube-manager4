@@ -7,4 +7,8 @@ public interface KubernetesExecPort {
 
     void exec(KubernetesClient client, String namespace, String podName,
               String container, String shell, WebSocketSession session);
+
+    void sendInput(String sessionId, String input);
+
+    void cleanup(String sessionId);
 }

@@ -27,8 +27,16 @@ export function formatAge(dateStr: string): string {
 
 export function parseK8sQuantity(quantity: string): number {
   const suffixMap: Record<string, number> = {
-    'm': 0.001, '': 1, 'k': 1e3, 'M': 1e6, 'G': 1e9, 'T': 1e12,
-    'Ki': 1024, 'Mi': 1024 ** 2, 'Gi': 1024 ** 3, 'Ti': 1024 ** 4,
+    m: 0.001,
+    '': 1,
+    k: 1e3,
+    M: 1e6,
+    G: 1e9,
+    T: 1e12,
+    Ki: 1024,
+    Mi: 1024 ** 2,
+    Gi: 1024 ** 3,
+    Ti: 1024 ** 4,
   };
   const match = quantity.match(/^(\d+(?:\.\d+)?)\s*([a-zA-Z]*)$/);
   if (!match) return 0;

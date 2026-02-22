@@ -18,7 +18,9 @@ export function Component() {
       {data?.items.length ? (
         <DeploymentList
           deployments={data.items}
-          onSelect={(d) => navigate(`/workloads/deployments/${d.metadata.namespace}/${d.metadata.name}`)}
+          onSelect={(d) =>
+            navigate(`/workloads/deployments/${d.metadata.namespace}/${d.metadata.name}`)
+          }
         />
       ) : (
         <EmptyState title={t('common.noData')} />

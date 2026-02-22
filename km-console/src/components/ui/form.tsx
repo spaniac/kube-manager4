@@ -111,7 +111,12 @@ const FormDescription = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLPara
     const { formDescriptionId } = useFormField();
 
     return (
-      <p ref={ref} id={formDescriptionId} className={cn('text-[0.8rem] text-[hsl(var(--muted-foreground))]', className)} {...props} />
+      <p
+        ref={ref}
+        id={formDescriptionId}
+        className={cn('text-[0.8rem] text-[hsl(var(--muted-foreground))]', className)}
+        {...props}
+      />
     );
   },
 );
@@ -127,7 +132,12 @@ const FormMessage = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLParagrap
     }
 
     return (
-      <p ref={ref} id={formMessageId} className={cn('text-[0.8rem] font-medium text-[hsl(var(--destructive))]', className)} {...props}>
+      <p
+        ref={ref}
+        id={formMessageId}
+        className={cn('text-[0.8rem] font-medium text-[hsl(var(--destructive))]', className)}
+        {...props}
+      >
         {body}
       </p>
     );
@@ -135,4 +145,13 @@ const FormMessage = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLParagrap
 );
 FormMessage.displayName = 'FormMessage';
 
-export { useFormField, Form, FormItem, FormLabel, FormControl, FormDescription, FormMessage, FormField };
+export {
+  useFormField,
+  Form,
+  FormItem,
+  FormLabel,
+  FormControl,
+  FormDescription,
+  FormMessage,
+  FormField,
+};

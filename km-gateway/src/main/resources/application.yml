@@ -28,10 +28,18 @@ km:
   gateway:
     cors-allowed-origins:
       - http://localhost:3000
+      - http://localhost:13000
     services:
       auth: ${KM_AUTH_URL:http://localhost:8081}
       cluster: ${KM_CLUSTER_URL:http://localhost:8082}
       resource: ${KM_RESOURCE_URL:http://localhost:8083}
+      workspace: ${KM_WORKSPACE_URL:http://localhost:8084}
+      monitor: ${KM_MONITOR_URL:http://localhost:8085}
+      logging: ${KM_LOGGING_URL:http://localhost:8086}
+      notification: ${KM_NOTIFICATION_URL:http://localhost:8090}
+      devops: ${KM_DEVOPS_URL:http://localhost:8087}
+      appstore: ${KM_APPSTORE_URL:http://localhost:8088}
+      edge: ${KM_EDGE_URL:http://localhost:8089}
 
 management:
   endpoints:

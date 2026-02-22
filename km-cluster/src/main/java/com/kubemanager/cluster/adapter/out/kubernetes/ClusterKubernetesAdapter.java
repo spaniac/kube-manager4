@@ -106,6 +106,93 @@ public class ClusterKubernetesAdapter implements ClusterKubernetesPort {
         clientRegistry.deregister(clusterId);
     }
 
+    @Override
+    public ClusterMetrics getClusterMetrics(String clusterId) {
+        try {
+            KubernetesClient client = clientRegistry.getClient(clusterId);
+
+            // Count pods
+            var podList = client.pods().inAnyNamespace().list();
+            int totalPods = podList.getItems().size();
+            int runningPods = (int) podList.getItems().stream()
+                    .filter(p -> p.getStatus() != null && "Running".equals(p.getStatus().getPhase()))
+                    .count();
+
+            // Calculate aggregate CPU/memory usage from node allocatable vs capacity
+            var nodeList = client.nodes().list();
+            double totalCpuCapacity = 0;
+            double totalMemCapacity = 0;
+            double totalCpuAllocatable = 0;
+            double totalMemAllocatable = 0;
+
+            for (var node : nodeList.getItems()) {
+                var status = node.getStatus();
+                if (status == null) continue;
+
+                Map<String, Quantity> capacity = status.getCapacity();
+                Map<String, Quantity> allocatable = status.getAllocatable();
+
+                if (capacity != null) {
+                    if (capacity.containsKey("cpu")) {
+                        totalCpuCapacity += parseCpu(capacity.get("cpu").toString());
+                    }
+                    if (capacity.containsKey("memory")) {
+                        totalMemCapacity += parseMemory(capacity.get("memory").toString());
+                    }
+                }
+                if (allocatable != null) {
+                    if (allocatable.containsKey("cpu")) {
+                        totalCpuAllocatable += parseCpu(allocatable.get("cpu").toString());
+                    }
+                    if (allocatable.containsKey("memory")) {
+                        totalMemAllocatable += parseMemory(allocatable.get("memory").toString());
+                    }
+                }
+            }
+
+            // Usage = (capacity - allocatable) / capacity * 100
+            double cpuUsage = totalCpuCapacity > 0
+                    ? (totalCpuCapacity - totalCpuAllocatable) / totalCpuCapacity * 100.0 : 0.0;
+            double memUsage = totalMemCapacity > 0
+                    ? (totalMemCapacity - totalMemAllocatable) / totalMemCapacity * 100.0 : 0.0;
+
+            return new ClusterMetrics(totalPods, runningPods,
+                    Math.max(0, Math.min(100, cpuUsage)),
+                    Math.max(0, Math.min(100, memUsage)));
+        } catch (Exception e) {
+            log.warn("Failed to get cluster metrics for cluster {}: {}", clusterId, e.getMessage());
+            return new ClusterMetrics(0, 0, 0.0, 0.0);
+        }
+    }
+
+    private double parseCpu(String cpuStr) {
+        if (cpuStr == null || cpuStr.isBlank()) return 0;
+        try {
+            if (cpuStr.endsWith("m")) {
+                return Double.parseDouble(cpuStr.substring(0, cpuStr.length() - 1)) / 1000.0;
+            }
+            return Double.parseDouble(cpuStr);
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    private double parseMemory(String memStr) {
+        if (memStr == null || memStr.isBlank()) return 0;
+        try {
+            if (memStr.endsWith("Ki")) {
+                return Double.parseDouble(memStr.substring(0, memStr.length() - 2)) * 1024;
+            } else if (memStr.endsWith("Mi")) {
+                return Double.parseDouble(memStr.substring(0, memStr.length() - 2)) * 1024 * 1024;
+            } else if (memStr.endsWith("Gi")) {
+                return Double.parseDouble(memStr.substring(0, memStr.length() - 2)) * 1024 * 1024 * 1024;
+            }
+            return Double.parseDouble(memStr);
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
     private Node toNodeDomain(io.fabric8.kubernetes.api.model.Node k8sNode) {
         var status = k8sNode.getStatus();
         var spec = k8sNode.getSpec();

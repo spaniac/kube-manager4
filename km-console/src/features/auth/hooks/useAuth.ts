@@ -10,7 +10,11 @@ export function useAuth() {
   const setLoading = useAuthStore((s) => s.setLoading);
   const logout = useAuthStore((s) => s.logout);
 
-  const { data: user, isLoading, error } = useQuery({
+  const {
+    data: user,
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: queryKeys.user.current,
     queryFn: authApi.getCurrentUser,
     enabled: isAuthenticated,

@@ -6,15 +6,12 @@ export type LoginRequest = {
 export type LoginResponse = {
   accessToken: string;
   refreshToken: string;
-  expiresIn: number;
-  tokenType: string;
   user: User;
 };
 
 export type TokenResponse = {
   accessToken: string;
   refreshToken: string;
-  expiresIn: number;
 };
 
 export type User = {

@@ -26,7 +26,7 @@ export function Component() {
         <SummaryCard
           title={t('dashboard.totalClusters')}
           value={String(summary?.totalClusters ?? 0)}
-          subtitle={`${summary?.connectedClusters ?? 0} connected`}
+          subtitle={`${summary?.connectedClusters ?? 0} ${t('dashboard.connected')}`}
           icon={<Server className="h-4 w-4 text-[hsl(var(--muted-foreground))]" />}
         />
         <SummaryCard
@@ -37,6 +37,7 @@ export function Component() {
         <SummaryCard
           title={t('dashboard.totalPods')}
           value={String(summary?.totalPods ?? 0)}
+          subtitle={`${summary?.runningPods ?? 0} ${t('dashboard.running')}`}
           icon={<Box className="h-4 w-4 text-[hsl(var(--muted-foreground))]" />}
         />
         <SummaryCard
@@ -68,9 +69,7 @@ function SummaryCard({ title, value, subtitle, icon }: SummaryCardProps) {
       </CardHeader>
       <CardContent>
         <div className="text-2xl font-bold">{value}</div>
-        {subtitle && (
-          <p className="text-xs text-[hsl(var(--muted-foreground))]">{subtitle}</p>
-        )}
+        {subtitle && <p className="text-xs text-[hsl(var(--muted-foreground))]">{subtitle}</p>}
       </CardContent>
     </Card>
   );

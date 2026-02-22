@@ -39,11 +39,13 @@ export function ClusterDetail({ cluster, health, healthLoading }: ClusterDetailP
               <span>{cluster.nodeCount}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[hsl(var(--muted-foreground))]">{t('cluster.connectionType')}</span>
+              <span className="text-[hsl(var(--muted-foreground))]">
+                {t('cluster.connectionType')}
+              </span>
               <span>{cluster.connectionType}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[hsl(var(--muted-foreground))]">Type</span>
+              <span className="text-[hsl(var(--muted-foreground))]">{t('cluster.type')}</span>
               <span>{cluster.type}</span>
             </div>
             <div className="flex justify-between">

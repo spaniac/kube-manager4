@@ -11,7 +11,12 @@ export function Component() {
   const clusterId = useClusterStore((s) => s.currentClusterId);
 
   const { data, isLoading } = useQuery({
-    queryKey: queryKeys.resources.detail(clusterId ?? '', 'deployments', namespace ?? '', name ?? ''),
+    queryKey: queryKeys.resources.detail(
+      clusterId ?? '',
+      'deployments',
+      namespace ?? '',
+      name ?? '',
+    ),
     queryFn: () => workloadApi.getDeployment(clusterId!, namespace!, name!),
     enabled: !!clusterId && !!namespace && !!name,
   });

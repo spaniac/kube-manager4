@@ -22,9 +22,7 @@ export const authApi = {
   },
 
   getCurrentUser: async (): Promise<User> => {
-    const response = await apiClient
-      .get('users/me')
-      .json<ApiResponse<User>>();
+    const response = await apiClient.get('users/me').json<ApiResponse<User>>();
     return response.data;
   },
 };

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { SSEClient } from '@/lib/api/sse';
 
@@ -10,6 +11,7 @@ type LogViewerProps = {
 };
 
 export function LogViewer({ clusterId, namespace, podName, containerName }: LogViewerProps) {
+  const { t } = useTranslation();
   const [logs, setLogs] = useState<string[]>([]);
   const [isStreaming, setIsStreaming] = useState(false);
   const logContainerRef = useRef<HTMLDivElement>(null);
@@ -28,7 +30,6 @@ export function LogViewer({ clusterId, namespace, podName, containerName }: LogV
 
     const client = new SSEClient({
       url,
-      eventTypes: ['log'],
       onMessage: (event) => {
         const data = JSON.parse(event.data) as { message: string };
         setLogs((prev) => [...prev, data.message]);
@@ -58,22 +59,18 @@ export function LogViewer({ clusterId, namespace, podName, containerName }: LogV
       <div className="flex items-center gap-2">
         {isStreaming ? (
           <Button variant="outline" size="sm" onClick={stopStreaming}>
-            스트리밍 중지
+            {t('logViewer.stopStreaming')}
           </Button>
         ) : (
           <Button variant="outline" size="sm" onClick={startStreaming}>
-            로그 스트리밍
+            {t('logViewer.startStreaming')}
           </Button>
         )}
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => setAutoScroll(!autoScroll)}
-        >
-          자동 스크롤: {autoScroll ? 'ON' : 'OFF'}
+        <Button variant="ghost" size="sm" onClick={() => setAutoScroll(!autoScroll)}>
+          {t('logViewer.autoScroll')}: {autoScroll ? 'ON' : 'OFF'}
         </Button>
         <Button variant="ghost" size="sm" onClick={() => setLogs([])}>
-          초기화
+          {t('common.reset')}
         </Button>
       </div>
       <div
@@ -81,7 +78,7 @@ export function LogViewer({ clusterId, namespace, podName, containerName }: LogV
         className="h-[400px] overflow-auto rounded-md bg-zinc-950 p-4 font-mono text-xs text-zinc-300"
       >
         {logs.length === 0 ? (
-          <p className="text-zinc-500">로그가 없습니다. 스트리밍을 시작하세요.</p>
+          <p className="text-zinc-500">{t('logViewer.empty')}</p>
         ) : (
           logs.map((line, i) => (
             <div key={i} className="whitespace-pre-wrap">
