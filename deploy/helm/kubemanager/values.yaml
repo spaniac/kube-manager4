@@ -1,5 +1,6 @@
 global:
   imagePullPolicy: Never
+  infraImagePullPolicy: IfNotPresent
 
 secrets:
   db:
@@ -192,6 +193,7 @@ services:
     extraEnv:
       KM_MAIL_HOST: mailhog
       KM_MAIL_PORT: "1025"
+      MANAGEMENT_HEALTH_MAIL_ENABLED: "false"
     resources:
       requests:
         cpu: 100m
@@ -259,8 +261,8 @@ console:
     VITE_API_PROXY_TARGET: http://km-gateway:8080
   resources:
     requests:
-      cpu: 50m
-      memory: 64Mi
+      cpu: 100m
+      memory: 256Mi
     limits:
-      cpu: 200m
-      memory: 128Mi
+      cpu: 500m
+      memory: 512Mi

@@ -54,7 +54,7 @@ spec:
       containers:
         - name: postgres
           image: "{{ .Values.infrastructure.postgres.image }}:{{ .Values.infrastructure.postgres.tag }}"
-          imagePullPolicy: {{ .Values.global.imagePullPolicy }}
+          imagePullPolicy: {{ .Values.global.infraImagePullPolicy }}
           ports:
             - containerPort: {{ .Values.infrastructure.postgres.port }}
           env:

@@ -35,7 +35,7 @@ spec:
       containers:
         - name: redis
           image: "{{ .Values.infrastructure.redis.image }}:{{ .Values.infrastructure.redis.tag }}"
-          imagePullPolicy: {{ .Values.global.imagePullPolicy }}
+          imagePullPolicy: {{ .Values.global.infraImagePullPolicy }}
           ports:
             - containerPort: {{ .Values.infrastructure.redis.port }}
           volumeMounts:

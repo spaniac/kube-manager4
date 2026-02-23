@@ -35,7 +35,7 @@ spec:
       containers:
         - name: kafka
           image: "{{ .Values.infrastructure.kafka.image }}:{{ .Values.infrastructure.kafka.tag }}"
-          imagePullPolicy: {{ .Values.global.imagePullPolicy }}
+          imagePullPolicy: {{ .Values.global.infraImagePullPolicy }}
           securityContext:
             runAsUser: 0
           ports:
@@ -46,7 +46,7 @@ spec:
             - name: KAFKA_PROCESS_ROLES
               value: "broker,controller"
             - name: KAFKA_CONTROLLER_QUORUM_VOTERS
-              value: "1@kafka:9093"
+              value: "1@localhost:9093"
             - name: KAFKA_LISTENERS
               value: "PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093"
             - name: KAFKA_ADVERTISED_LISTENERS
@@ -70,14 +70,15 @@ spec:
           volumeMounts:
             - name: kafka-data
               mountPath: /tmp/kraft-combined-logs
+          startupProbe:
+            tcpSocket:
+              port: {{ .Values.infrastructure.kafka.port }}
+            failureThreshold: 20
+            periodSeconds: 5
           readinessProbe:
-            exec:
-              command:
-                - /opt/kafka/bin/kafka-topics.sh
-                - --bootstrap-server
-                - localhost:9092
-                - --list
-            initialDelaySeconds: 15
+            tcpSocket:
+              port: {{ .Values.infrastructure.kafka.port }}
+            initialDelaySeconds: 5
             periodSeconds: 10
           resources:
             {{- toYaml .Values.infrastructure.kafka.resources | nindent 12 }}
