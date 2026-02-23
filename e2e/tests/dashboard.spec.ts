@@ -4,7 +4,7 @@ test.describe('Dashboard', () => {
   test('should display dashboard page', async ({ page }) => {
     await page.goto('/');
     await expect(page).toHaveURL(/\/(dashboard)?$/);
-    await expect(page.getByText(/dashboard/i).first()).toBeVisible();
+    await expect(page.getByText(/대시보드/).first()).toBeVisible();
   });
 
   test('should show sidebar navigation', async ({ page }) => {
@@ -13,7 +13,7 @@ test.describe('Dashboard', () => {
     await expect(sidebar).toBeVisible();
 
     // Check for main navigation items
-    await expect(page.getByText(/cluster/i).first()).toBeVisible();
+    await expect(page.getByText(/클러스터/).first()).toBeVisible();
   });
 
   test('should show cluster summary cards', async ({ page }) => {

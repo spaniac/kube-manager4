@@ -42,7 +42,7 @@ success "npm ci done"
 
 # ── Install Playwright browsers ──────────────────────────────────────────────
 info "Installing Playwright Chromium …"
-npx playwright install --with-deps chromium
+npx playwright install chromium
 success "Playwright Chromium installed"
 
 # ── Run tests ────────────────────────────────────────────────────────────────
