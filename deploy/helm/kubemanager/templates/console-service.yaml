@@ -1,0 +1,19 @@
+{{- if .Values.console.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: km-console
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: km-console
+    {{- include "kubemanager.labels" . | nindent 4 }}
+spec:
+  type: NodePort
+  selector:
+    app: km-console
+  ports:
+    - port: {{ .Values.console.port }}
+      targetPort: {{ .Values.console.port }}
+      nodePort: {{ .Values.console.nodePort }}
+      protocol: TCP
+{{- end }}

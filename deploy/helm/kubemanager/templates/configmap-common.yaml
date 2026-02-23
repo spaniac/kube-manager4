@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-common-config
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "kubemanager.labels" . | nindent 4 }}
+data:
+  KM_DB_URL: {{ .Values.config.db.url | quote }}
+  SPRING_KAFKA_BOOTSTRAP_SERVERS: {{ .Values.config.kafka.bootstrapServers | quote }}
+  KM_REDIS_HOST: {{ .Values.config.redis.host | quote }}
+  KM_REDIS_PORT: {{ .Values.config.redis.port | quote }}
+  KM_AUTH_JWT_ACCESS_EXPIRATION_MS: {{ .Values.config.auth.jwt.accessExpirationMs | quote }}
+  KM_AUTH_JWT_REFRESH_EXPIRATION_MS: {{ .Values.config.auth.jwt.refreshExpirationMs | quote }}

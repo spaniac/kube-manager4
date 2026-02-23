@@ -1,0 +1,38 @@
+{{- if .Values.console.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: km-console
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: km-console
+    {{- include "kubemanager.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: km-console
+  template:
+    metadata:
+      labels:
+        app: km-console
+        {{- include "kubemanager.labels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: km-console
+          image: "{{ .Values.console.image }}:{{ .Values.console.tag }}"
+          imagePullPolicy: {{ .Values.global.imagePullPolicy }}
+          ports:
+            - containerPort: {{ .Values.console.port }}
+          env:
+            - name: VITE_API_PROXY_TARGET
+              value: {{ .Values.console.env.VITE_API_PROXY_TARGET | quote }}
+          readinessProbe:
+            httpGet:
+              path: /
+              port: {{ .Values.console.port }}
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            {{- toYaml .Values.console.resources | nindent 12 }}
+{{- end }}

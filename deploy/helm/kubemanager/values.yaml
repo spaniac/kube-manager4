@@ -1,0 +1,266 @@
+global:
+  imagePullPolicy: Never
+
+secrets:
+  db:
+    username: kubemanager
+    password: kubemanager
+  jwt:
+    secret: dGhpcy1pcy1hLXNhbXBsZS1zZWNyZXQta2V5LWZvci1kZXZlbG9wbWVudC1vbmx5LWRvLW5vdC11c2UtaW4tcHJvZHVjdGlvbg==
+
+config:
+  db:
+    url: jdbc:postgresql://postgres:5432/kubemanager
+  kafka:
+    bootstrapServers: kafka:9092
+  redis:
+    host: redis
+    port: "6379"
+  auth:
+    jwt:
+      accessExpirationMs: "3600000"
+      refreshExpirationMs: "86400000"
+
+infrastructure:
+  postgres:
+    image: postgres
+    tag: 16-alpine
+    port: 5432
+    storageSize: 1Gi
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+  redis:
+    image: redis
+    tag: 7-alpine
+    port: 6379
+    storageSize: 256Mi
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 200m
+        memory: 128Mi
+
+  kafka:
+    image: apache/kafka
+    tag: 3.8.1
+    port: 9092
+    storageSize: 1Gi
+    resources:
+      requests:
+        cpu: 200m
+        memory: 512Mi
+      limits:
+        cpu: 1000m
+        memory: 1Gi
+
+services:
+  km-auth:
+    enabled: true
+    port: 8081
+    needsDb: true
+    needsRedis: true
+    needsKafka: true
+    extraEnv: {}
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+  km-gateway:
+    enabled: true
+    port: 8080
+    needsDb: false
+    needsRedis: true
+    needsKafka: false
+    extraEnv:
+      KM_AUTH_URL: http://km-auth:8081
+      KM_CLUSTER_URL: http://km-cluster:8082
+      KM_RESOURCE_URL: http://km-resource:8083
+      KM_WORKSPACE_URL: http://km-workspace:8084
+      KM_MONITOR_URL: http://km-monitor:8085
+      KM_LOGGING_URL: http://km-logging:8086
+      KM_NOTIFICATION_URL: http://km-notification:8090
+      KM_DEVOPS_URL: http://km-devops:8087
+      KM_APPSTORE_URL: http://km-appstore:8088
+      KM_EDGE_URL: http://km-edge:8089
+      KM_GATEWAY_CORS_ALLOWED_ORIGINS: "http://localhost:3000,http://localhost:13000,http://localhost:30000"
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+  km-cluster:
+    enabled: true
+    port: 8082
+    needsDb: true
+    needsRedis: false
+    needsKafka: true
+    extraEnv: {}
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+  km-resource:
+    enabled: true
+    port: 8083
+    needsDb: false
+    needsRedis: false
+    needsKafka: true
+    extraEnv:
+      KM_SERVICES_CLUSTER_URL: http://km-cluster:8082
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+  km-workspace:
+    enabled: true
+    port: 8084
+    needsDb: true
+    needsRedis: false
+    needsKafka: true
+    extraEnv:
+      KM_SERVICES_CLUSTER_URL: http://km-cluster:8082
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+  km-monitor:
+    enabled: true
+    port: 8085
+    needsDb: true
+    needsRedis: false
+    needsKafka: true
+    extraEnv:
+      KM_SERVICES_CLUSTER_URL: http://km-cluster:8082
+      KM_PROMETHEUS_URL: http://prometheus:9090
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+  km-logging:
+    enabled: true
+    port: 8086
+    needsDb: true
+    needsRedis: false
+    needsKafka: true
+    extraEnv:
+      KM_SERVICES_CLUSTER_URL: http://km-cluster:8082
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+  km-notification:
+    enabled: true
+    port: 8090
+    needsDb: true
+    needsRedis: false
+    needsKafka: true
+    extraEnv:
+      KM_MAIL_HOST: mailhog
+      KM_MAIL_PORT: "1025"
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+  km-devops:
+    enabled: true
+    port: 8087
+    needsDb: true
+    needsRedis: false
+    needsKafka: true
+    extraEnv:
+      KM_SERVICES_CLUSTER_URL: http://km-cluster:8082
+      KM_SERVICES_RESOURCE_URL: http://km-resource:8083
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+  km-appstore:
+    enabled: true
+    port: 8088
+    needsDb: true
+    needsRedis: false
+    needsKafka: true
+    extraEnv:
+      KM_SERVICES_CLUSTER_URL: http://km-cluster:8082
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+  km-edge:
+    enabled: true
+    port: 8089
+    needsDb: true
+    needsRedis: false
+    needsKafka: true
+    extraEnv:
+      KM_SERVICES_CLUSTER_URL: http://km-cluster:8082
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+
+console:
+  enabled: true
+  port: 3000
+  nodePort: 30000
+  image: km-console
+  tag: local
+  env:
+    VITE_API_PROXY_TARGET: http://km-gateway:8080
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi

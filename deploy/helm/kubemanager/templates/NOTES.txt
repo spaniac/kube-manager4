@@ -1,0 +1,32 @@
+KubeManager has been deployed to namespace: {{ .Release.Namespace }}
+
+=== Access URLs ===
+
+Frontend (km-console):
+  http://localhost:{{ .Values.console.nodePort }}
+
+Gateway API:
+  kubectl port-forward svc/km-gateway {{ (index .Values.services "km-gateway").port }}:{{ (index .Values.services "km-gateway").port }} -n {{ .Release.Namespace }}
+  Then access: http://localhost:{{ (index .Values.services "km-gateway").port }}
+
+=== Useful Commands ===
+
+Check pod status:
+  kubectl get pods -n {{ .Release.Namespace }}
+
+Check service status:
+  kubectl get svc -n {{ .Release.Namespace }}
+
+View logs for a service:
+  kubectl logs -f deployment/<service-name> -n {{ .Release.Namespace }}
+
+=== Infrastructure ===
+
+PostgreSQL:
+  kubectl port-forward svc/postgres 5432:5432 -n {{ .Release.Namespace }}
+
+Redis:
+  kubectl port-forward svc/redis 6379:6379 -n {{ .Release.Namespace }}
+
+Kafka:
+  kubectl port-forward svc/kafka 9092:9092 -n {{ .Release.Namespace }}

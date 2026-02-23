@@ -1,0 +1,6 @@
+{{- range $name, $svc := .Values.services }}
+{{- if $svc.enabled }}
+---
+{{ include "kubemanager.backend.service" (dict "name" $name "svc" $svc "root" $) }}
+{{- end }}
+{{- end }}
